@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+group = 'zelesta'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation "org.openjfx:javafx-base:${project.javafx_version}:win"
+    implementation "org.openjfx:javafx-graphics:${project.javafx_version}:win"
+    implementation "org.openjfx:javafx-controls:${project.javafx_version}:win"
+    implementation "net.java.dev.jna:jna:${project.jna_version}"
+    implementation "net.java.dev.jna:jna-platform:${project.jna_version}"
+    implementation "com.google.code.gson:gson:${project.gson_version}"
+    implementation "com.twelvemonkeys.imageio:imageio-webp:${project.twelvemonkeys_version}"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    archiveFileName = 'launcher.jar'
+}
+
+// app directory of the launcher image: the loader's classes lie open, everything else only in launcher.zenc.
+// tools/make_launcher_exe.py adds the runtime, the native library and the encrypted jar.
+tasks.register('imageApp', Sync) {
+    into layout.buildDirectory.dir('image/ZelestaLauncher/app')
+    from configurations.runtimeClasspath
+    into('boot') {
+        from sourceSets.main.output.classesDirs
+        include 'zelesta/boot/**'
+    }
+}

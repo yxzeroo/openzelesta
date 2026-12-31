@@ -1,0 +1,12 @@
+﻿{
+"providers": [
+{
+"type": "ttf",
+"file": "zelesta:onest-bold.ttf",
+"size": 11.0,
+"oversample": 8.0,
+"shift": [0.0, 1.0]
+}
+]
+}
+

@@ -1,0 +1,19 @@
+Zelesta Launcher sound effects
+
+Kenney, Interface Sounds (CC0 1.0): https://kenney.nl/assets/interface-sounds
+Kenney, UI Audio (CC0 1.0): https://kenney.nl/assets/ui-audio
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+The launcher samples were trimmed, faded, downmixed to mono and level-matched.
+
+tap.wav: Kenney Interface Sounds, click_005.wav
+toggle_on.wav: Kenney Interface Sounds, toggle_001.wav
+toggle_off.wav: Kenney Interface Sounds, back_004.wav
+nav.wav: Kenney Interface Sounds, select_002.wav
+slide_grab.wav: Kenney UI Audio, rollover2.wav
+slide_drop.wav: Kenney UI Audio, rollover5.wav
+slide_tick.wav: Kenney Interface Sounds, tick_004.wav
+notify.wav: Kenney Interface Sounds, glass_002.wav
+success.wav: Kenney Interface Sounds, confirmation_001.wav
+error.wav: Kenney Interface Sounds, error_006.wav
+launch.wav: Kenney Interface Sounds, confirmation_004.wav

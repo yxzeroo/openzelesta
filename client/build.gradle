@@ -1,0 +1,73 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = 'zelesta-mod'
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        zelesta {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    accessWidenerPath = file('src/client/resources/client.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Mixins into Sodium's options screen
+    modClientCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
+
+    // Nested in the shipped jar (META-INF/jars)
+    [
+        'org.jcodec:jcodec:0.2.5',
+        'org.jcodec:jcodec-javase:0.2.5',
+        'org.jetbrains.kotlin:kotlin-stdlib:1.9.20',
+        'org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.3',
+        'io.netty:netty-handler-proxy:4.2.7.Final',
+    ].each {
+        clientImplementation it
+        include it
+    }
+
+    clientCompileOnly "org.projectlombok:lombok:${project.lombok_version}"
+    clientAnnotationProcessor "org.projectlombok:lombok:${project.lombok_version}"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

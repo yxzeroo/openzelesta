@@ -1,0 +1,10 @@
+{
+"vertex": "zelesta:blit",
+"fragment": "zelesta:glass_blur",
+"samplers": [
+{ "name": "DiffuseSampler" }
+],
+"uniforms": [
+{ "name": "Kernel", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] }
+]
+}
